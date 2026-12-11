@@ -10,6 +10,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff0f6 0%,#f1eaff 28%,#e9f7ff 55%,#eafff3 78%,#fff0f2 100%);background-size:180% 180%;animation:bgShift 18s ease-in-out infinite;overflow-x:hidden}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.36;background-image:radial-gradient(2px 2px at 12% 22%,#fff 99%,transparent),radial-gradient(2px 2px at 76% 18%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 42% 71%,#fff 99%,transparent),radial-gradient(2px 2px at 88% 82%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 24% 88%,#fff 99%,transparent);background-size:260px 260px;animation:starShimmer 5s ease-in-out infinite alternate}
+@keyframes starShimmer{to{opacity:.8;transform:translateY(-5px)}}
 @keyframes bgShift{0%,100%{background-position:0% 40%}50%{background-position:100% 60%}}
 .ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
 .ambient:before,.ambient:after{content:"";position:absolute;width:48vw;height:48vw;min-width:260px;min-height:260px;border-radius:50%;filter:blur(65px);opacity:.25;animation:glowDrift 17s ease-in-out infinite alternate}
@@ -24,7 +26,8 @@ section{min-height:100svh;padding:76px 22px;display:flex;align-items:center;just
 section:before{content:"";position:absolute;inset:12px;border:1px solid #ffffffa8;border-radius:32px;z-index:-1;pointer-events:none}
 .wrap{width:min(760px,100%);text-align:center;padding:clamp(28px,6vw,58px);border:1px solid #ffffffb8;background:#ffffffa8;backdrop-filter:blur(14px);border-radius:32px;box-shadow:0 18px 55px #76538b18}
 h1,h2,p{margin-top:0}
-h1{font-size:clamp(2.7rem,9vw,5.8rem);line-height:1.04;letter-spacing:-.06em;background:linear-gradient(100deg,var(--pink),var(--purple),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:20px}
+h1{font-size:clamp(2.7rem,9vw,5.8rem);line-height:1.04;letter-spacing:-.06em;background:linear-gradient(100deg,var(--pink),var(--purple),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:20px;filter:drop-shadow(0 0 16px #ff77ad55);animation:neonGlow 2.8s ease-in-out infinite alternate}
+@keyframes neonGlow{to{filter:drop-shadow(0 0 25px #9870e899) drop-shadow(0 0 38px #ff77ad55)}}
 h2{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;letter-spacing:-.04em;margin-bottom:18px}
 .lead{font-size:clamp(1.05rem,3vw,1.3rem);line-height:1.7;color:#765e7e}
 .heart{font-size:clamp(2.2rem,7vw,4rem);display:inline-block;animation:pulse 1.5s infinite}
@@ -57,6 +60,29 @@ button:active{transform:scale(.97)}
 .celebration.show{display:block}
 .celebration strong{display:block;font-size:clamp(1.3rem,4vw,1.8rem);color:#a34d9d;margin-bottom:8px}
 .celebration p{margin:0;color:#72577b;line-height:1.55}
+.surprise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.surprise-card{padding:20px 14px;border-radius:22px;border:1px solid #ffffffd9;background:linear-gradient(145deg,#ffffffc9,#ffffff70);backdrop-filter:blur(16px);box-shadow:0 12px 30px #76538b14}
+.surprise-card .emoji{font-size:2.1rem;display:block;margin-bottom:8px}
+.surprise-card h3{font-size:1.05rem;margin:0 0 8px;color:#79518e}
+.surprise-card p{font-size:.92rem;line-height:1.5;color:#806d88;margin:0}
+.action-btn{margin-top:13px;min-width:0;padding:11px 16px;font-size:.93rem;color:#fff;background:linear-gradient(100deg,var(--purple),var(--pink));box-shadow:0 7px 18px #a66ab333}
+.hidden-message{display:none;margin:14px 0 0;padding:15px;border-radius:16px;background:#fff8fc;color:#a14e82;line-height:1.55;animation:rise .5s both}
+.hidden-message.show{display:block}
+.letter{display:none;margin:20px auto 0;max-width:520px;padding:24px 20px;border-radius:8px 22px 22px 22px;background:linear-gradient(145deg,#fffdf8,#fff0f6);border:1px solid #f5d9e8;box-shadow:0 12px 30px #8d5b781a;text-align:left;color:#74576f;line-height:1.75;animation:rise .6s both}
+.letter.show{display:block}
+.gift{display:inline-block;font-size:3rem;cursor:pointer;filter:drop-shadow(0 8px 10px #9a69b533);transition:transform .3s}
+.gift.open{transform:rotate(-12deg) scale(1.2)}
+.tap-heart{border:0;background:transparent;min-width:0;padding:0;font-size:3rem;filter:drop-shadow(0 6px 12px #ed75ad55);animation:pulse 1.25s infinite}
+.final-overlay{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:22px;background:#30213bd9;backdrop-filter:blur(12px)}
+.final-overlay.show{display:flex;animation:fadeIn .45s both}
+.final-panel{width:min(540px,100%);padding:34px 24px;border-radius:30px;text-align:center;background:linear-gradient(145deg,#fff0f7,#f1eaff 55%,#e8f8ff);box-shadow:0 25px 90px #0004;animation:rise .65s both}
+.final-panel h2{font-size:clamp(2rem,7vw,3.4rem);background:linear-gradient(100deg,var(--red),var(--pink),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.final-panel p{line-height:1.7;color:#765e7e}
+.close-final{margin-top:12px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white}
+.firework{position:fixed;z-index:60;pointer-events:none;font-size:20px;animation:firework 1.8s ease-out forwards}
+@keyframes firework{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(1.5) rotate(var(--fr))}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:520px){.surprise-grid{grid-template-columns:1fr}.surprise-card{padding:18px}}
 .floating{position:absolute;z-index:-1;opacity:.4;font-size:25px;animation:float 7s ease-in-out infinite}
 .f1{top:12%;left:9%}.f2{right:9%;top:19%;animation-delay:1s}.f3{bottom:14%;left:13%;animation-delay:2s}.f4{right:12%;bottom:13%;animation-delay:3s}
 @keyframes float{50%{transform:translateY(-22px) rotate(12deg)}}
@@ -73,6 +99,7 @@ footer{text-align:center;padding:25px;color:#8b7890;font-size:.85rem}
     <div class="heart">❤️</div>
     <h1>Seni Seviyorum</h1>
     <p class="lead">Belki bu küçük sürpriz yüzünde kocaman bir gülümseme oluşturur. Senin için hazırladım…</p>
+    <p class="small">Biraz aşağıda seni küçük sürprizler bekliyor ✨</p>
     <a class="scroll-link" href="#sozler">Aşağı kaydır <span>↓</span></a>
   </div>
 </section>
@@ -89,6 +116,41 @@ footer{text-align:center;padding:25px;color:#8b7890;font-size:.85rem}
       <div class="word">Kalbimde çok özel bir yerin var. ✨</div>
     </div>
     <a class="scroll-link" href="#seviyor-musun">Kaydırmaya devam et <span>↓</span></a>
+  </div>
+</section>
+
+<section id="surprizler">
+  <span class="floating f1">💌</span><span class="floating f2">🎁</span><span class="floating f3">✨</span>
+  <div class="wrap reveal">
+    <div class="heart">💌</div>
+    <h2>Sana birkaç küçük sürprizim var</h2>
+    <p class="lead">İstediğine dokun, senin için sakladım. 💗</p>
+    <div class="surprise-grid">
+      <div class="surprise-card">
+        <span class="emoji">✉️</span><h3>Sana bir mektubum var</h3>
+        <p>İçimden geçen birkaç şeyi okumak ister misin?</p>
+        <button class="action-btn" onclick="toggleReveal('letter','letterBtn')" id="letterBtn">Mektubu aç</button>
+        <div class="letter" id="letter">Bazen ne söyleyeceğimi bilemesem de şunu bilmeni isterim: Seninle konuşmak bana iyi geliyor. Gülüşün, mesajların ve küçücük bir “iyi” deyişin bile günümü güzelleştirebiliyor. İyi ki varsın. ❤️</div>
+      </div>
+      <div class="surprise-card">
+        <span class="emoji gift" id="giftIcon">🎁</span><h3>Küçük bir hediye</h3>
+        <p>Bu kutunun içinde sana ait bir cümle var.</p>
+        <button class="action-btn" onclick="openGift()">Hediyeyi aç</button>
+        <div class="hidden-message" id="giftMessage">En güzel hediye, senin yüzünde oluşan bir gülümseme. 💝</div>
+      </div>
+      <div class="surprise-card">
+        <button class="tap-heart" aria-label="Kalbe dokun" onclick="tapHeart()">💗</button><h3>Kalbe dokun</h3>
+        <p>Her dokunuşunda sana başka bir güzel söz söyleyecek.</p>
+        <div class="hidden-message show" id="heartMessage">Kalbimin en güzel köşesi senin. 💗</div>
+      </div>
+      <div class="surprise-card">
+        <span class="emoji">🤫</span><h3>Gizli bir mesaj</h3>
+        <p>Sadece senin için sakladığım bir şey var.</p>
+        <button class="action-btn" onclick="toggleReveal('secretMessage','secretBtn')" id="secretBtn">Gizli mesajı göster</button>
+        <div class="hidden-message" id="secretMessage">Bunu hazırlarken aklımda hep sen vardın. Umarım beğenirsin. Seni çok seviyorum. ❤️</div>
+      </div>
+    </div>
+    <a class="scroll-link" href="#seviyor-musun">Sürprizlere devam et <span>↓</span></a>
   </div>
 </section>
 
@@ -122,47 +184,82 @@ footer{text-align:center;padding:25px;color:#8b7890;font-size:.85rem}
     <p class="small">Ne cevap verirsen ver, bu mesajı okuduğun için teşekkür ederim. 🌷</p>
   </div>
 </section>
+<div class="final-overlay" id="finalOverlay" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
+  <div class="final-panel">
+    <div class="heart">💖</div>
+    <h2 id="finalTitle">En güzel cevabı verdin!</h2>
+    <p>Seni çok seviyorum. Bu küçük sürprizi senin için hazırladım. Şimdi TT yaz, konuşalım. ❤️🥹</p>
+    <div style="font-size:2rem">💗 💜 💙 💚 ❤️</div>
+    <button class="close-final" onclick="closeFinal()">Ayy çok tatlı! 🥰</button>
+  </div>
+</div>
 <footer>Sevgiyle hazırlandı ❤️</footer>
 <script>
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function heartBurst(count=22){
   const symbols=['💗','💖','💕','❤️','💜','✨'];
   for(let i=0;i<count;i++){
-    const heart=document.createElement('span');
-    heart.className='heart-burst';
-    heart.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-    heart.style.left=(8+Math.random()*84)+'vw';
-    heart.style.bottom=(-10+Math.random()*12)+'vh';
-    heart.style.setProperty('--dx',((Math.random()-.5)*42)+'vw');
-    heart.style.setProperty('--rot',((Math.random()-.5)*100)+'deg');
-    heart.style.animationDelay=(Math.random()*.35)+'s';
-    document.body.appendChild(heart);
-    setTimeout(()=>heart.remove(),2300);
+    const item=document.createElement('span');item.className='heart-burst';
+    item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    item.style.left=(8+Math.random()*84)+'vw';item.style.bottom=(-10+Math.random()*12)+'vh';
+    item.style.setProperty('--dx',((Math.random()-.5)*42)+'vw');item.style.setProperty('--rot',((Math.random()-.5)*100)+'deg');
+    item.style.animationDelay=(Math.random()*.35)+'s';document.body.appendChild(item);setTimeout(()=>item.remove(),2300);
   }
 }
-function answer(which, choice){
+function fireworkBurst(){
+  const symbols=['✨','💖','🎉','💗','⭐','❤️'];
+  for(let i=0;i<54;i++){
+    const item=document.createElement('span');item.className='firework';item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    item.style.left=(50+Math.random()*12-6)+'vw';item.style.top=(42+Math.random()*16-8)+'vh';
+    item.style.setProperty('--fx',((Math.random()-.5)*100)+'vw');item.style.setProperty('--fy',((Math.random()-.5)*100)+'vh');
+    item.style.setProperty('--fr',((Math.random()-.5)*180)+'deg');item.style.animationDelay=(Math.random()*.5)+'s';
+    document.body.appendChild(item);setTimeout(()=>item.remove(),2500);
+  }
+}
+function answer(which,choice){
   const el=document.getElementById(which+'-response');
-  if(which==='love'){
-    el.textContent=choice==='yes'?'Ben de seni seviyorum! ❤️':'Canın sağ olsun. 💗';
-  }else{
+  if(which==='love') el.textContent=choice==='yes'?'Ben de seni seviyorum! ❤️':'Canın sağ olsun. 💗';
+  else{
     el.textContent=choice==='yes'?'Seni çok seviyorum, TT yaz konuşalım! ❤️🥹':'Canın sağ olsun. 💗';
-    const celebration=document.getElementById('celebration');
     if(choice==='yes'){
-      celebration.classList.add('show');
-      heartBurst(42);
-    }else{
-      celebration.classList.remove('show');
-    }
+      document.getElementById('celebration').classList.add('show');
+      heartBurst(42);fireworkBurst();
+      setTimeout(()=>document.getElementById('finalOverlay').classList.add('show'),450);
+    }else document.getElementById('celebration').classList.remove('show');
   }
   if(choice==='yes') heartBurst(which==='date'?30:18);
 }
-const revealObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-},{threshold:.16});
+function toggleReveal(id,buttonId){
+  const panel=document.getElementById(id);panel.classList.toggle('show');
+  const btn=document.getElementById(buttonId);
+  if(buttonId==='letterBtn') btn.textContent=panel.classList.contains('show')?'Mektubu kapat':'Mektubu aç';
+  if(buttonId==='secretBtn') btn.textContent=panel.classList.contains('show')?'Gizle':'Gizli mesajı göster';
+  if(panel.classList.contains('show'))heartBurst(9);
+}
+function openGift(){
+  document.getElementById('giftMessage').classList.add('show');
+  document.getElementById('giftIcon').classList.add('open');heartBurst(16);
+}
+const heartLines=['Senin gülüşün en sevdiğim manzara. 🌷','İyi ki varsın, iyi ki seni tanımışım. 💜','Seninle geçen her sohbet benim için güzel. 💙','Kalbimin en güzel köşesi senin. 💗','Sana kocaman bir sarılma gönderiyorum. ❤️'];
+let heartLineIndex=0;
+function tapHeart(){
+  heartLineIndex=(heartLineIndex+1)%heartLines.length;
+  document.getElementById('heartMessage').textContent=heartLines[heartLineIndex];
+  heartBurst(8);
+}
+function closeFinal(){document.getElementById('finalOverlay').classList.remove('show');}
+document.getElementById('finalOverlay').addEventListener('click',e=>{if(e.target.id==='finalOverlay')closeFinal();});
+// Soft floating hearts drift through the background without blocking taps.
+if(!reducedMotion){
+  const rainSymbols=['♡','♥','✦','💗'];
+  setInterval(()=>{
+    const item=document.createElement('span');item.className='heart-burst';item.textContent=rainSymbols[Math.floor(Math.random()*rainSymbols.length)];
+    item.style.left=(Math.random()*100)+'vw';item.style.bottom='-35px';item.style.opacity='.55';item.style.fontSize=(14+Math.random()*14)+'px';
+    item.style.setProperty('--dx',((Math.random()-.5)*18)+'vw');item.style.setProperty('--rot',((Math.random()-.5)*80)+'deg');
+    document.body.appendChild(item);setTimeout(()=>item.remove(),2400);
+  },850);
+}
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}}),{threshold:.16});
 document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
 </script>
 </body>
